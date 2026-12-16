@@ -1090,34 +1090,37 @@ const storyEn = [
     }
 
     .topbar {
-      min-height: 78px;
-      padding: 8px 12px 25px;
+      min-height: 0;
+      padding: 10px 14px 12px;
       justify-content: flex-start;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
     }
 
     .header-logo {
-      width: 76px;
+      width: 104px;
     }
 
     .main-nav {
-      width: auto;
-      flex: 1 1 auto;
-      justify-content: flex-start;
-      gap: 9px 12px;
+      order: 3;
+      width: 100%;
+      flex: 1 1 100%;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 6px;
       padding-right: 0;
     }
 
     .main-nav a {
       font-size: 9px;
-      letter-spacing: .1em;
+      letter-spacing: .06em;
+      white-space: nowrap;
     }
 
     .language-switch {
-      top: auto;
-      right: 14px;
-      bottom: 6px;
+      position: static;
+      margin-left: auto;
       transform: none;
     }
 
