@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout lang="ja">
+  <main class="entry">
+    <img src="/260710_rogo.png" alt="Dreamcatcher" />
+    <p>OFFICIAL WEBSITE</p>
+    <nav><a href="/ja/">JP</a><span>/</span><a href="/en/">EN</a></nav>
+  </main>
+</Layout>
+<style>
+  .entry {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 32px 20px;
+    color: #eee;
+    background: #07060a url("/images/Background/background.png") center / cover fixed;
+  }
+  .entry img { width: min(75vw, 520px); height: auto; }
+  .entry p { margin: 0; font: 11px Georgia, serif; letter-spacing: .3em; }
+  .entry nav { display:flex; gap:18px; font: 13px Georgia, serif; letter-spacing:.2em; }
+  .entry a { color:#eee; text-decoration:none; }
+  .entry a:hover { color:#d56bb4; }
+</style>

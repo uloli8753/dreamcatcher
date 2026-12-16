@@ -1,0 +1,1306 @@
+---
+import Layout from "../layouts/Layout.astro";
+import galleryStories from "../data/galleryStories.json";
+
+const { lang = "ja" } = Astro.props;
+const ja = lang === "ja";
+
+const characters = [
+  {
+    id: "yakumo",
+    jpName: "八雲",
+    enName: "YAKUMO",
+    categoryJa: "攻略対象キャラクター",
+    categoryEn: "Romanceable characters",
+    titleJa: "永き時を生きる白蜘蛛",
+    titleEn: "The Timeless White Spider",
+    introJa: "千年以上の時を生きる白蜘蛛で、主人公を異世界へ連れ去った張本人。冷酷で他者に興味がないように見えるが、なぜか主人公のことだけは手放そうとしない。彼の行動には常に理由があるようだが、その胸の内は誰にも分からない。",
+    introEn: "A white spider who roamed throuh life for over a thousand year, and the mastermind who spirited you away to another world. He appears ruthless and indifferent to others, yet for some reason he refuses to let go of you. His actions always seem to have a reason, though what lies hidden in his heart is unknown to anyone."
+  },
+  {
+    id: "itome",
+    jpName: "糸女",
+    enName: "ITOME",
+    categoryJa: "攻略対象キャラクター",
+    categoryEn: "Romanceable characters",
+    titleJa: "快楽の糸を紡ぐ享楽家",
+    titleEn: "Epicure Silk Weaver",
+    introJa: "馴れ馴れしいほどに距離が近い大柄な青年。常に楽しそうに主人公を観察しており、気付けば彼のペースに囚われてしまうことも。その愛情表現はどこか独特で、まるで獲物を愛でるように主人公を甘やかして可愛がる。時折、底知れない笑みの奥に危うい本性が覗く。",
+    introEn: "A tall, muscular young man who gets so easily close to you that it feels familiar. He always watches you with an air of amusement, and before you know it, you can find yourself caught in his web. His affection is somewhat unique, he will spoil and dotes on you as if cherishing his prey. Now and then, a dangerous true nature peeks out from behind his unfathomable smile."
+  },
+  {
+    id: "hal",
+    jpName: "波留",
+    enName: "HAL",
+    categoryJa: "攻略対象キャラクター",
+    categoryEn: "Romanceable characters",
+    titleJa: "愉悦を喰む加虐者",
+    titleEn: "Agonizing Pleasure",
+    introJa: "わがままで気性が荒く、感情のままに行動する双子の片割れ。主人公の反応を見るのがお気に入りで、玩具のように弄んでは楽しげに笑っている。主人公への執着は人一倍強く、その加虐的な愛情表現からは容易に逃れられはしない。",
+    introEn: "The selfish, hot-tempered half of the twin spiders who acts entirely on impulse. He loves watching your reactions, toying with you like a plaything while laughing merrily. His obsession with you is stronger than anyone else's, and there is no easy escape from his sadistic expressions of affection."
+  },
+  {
+    id: "lha",
+    jpName: "羽波",
+    enName: "LHA",
+    categoryJa: "攻略対象キャラクター",
+    categoryEn: "Romanceable characters",
+    titleJa: "倫理なき狂気の研究者",
+    titleEn: "Senseless Researcher",
+    introJa: "常に物静かで感情の起伏に乏しい双子の片割れ。人の心や身体に強い興味を示し、その好奇心は時に常識や倫理を軽々と飛び越える。主人公は彼にとって特別な研究対象らしく、その視線に宿る感情は愛情なのか、それとも狂った探求心なのか、未だ判別できない。",
+    introEn: "The ever-quiet, emotionless half of the twins. He displays a strong interest in the human mind and body, and his curiosity at times effortlessly oversteps common sense and ethics. To him, you seem to be a special research subject, and it remains impossible to tell whether the emotion dwelling in his gaze is affection or a twisted sense of inquiry."
+  },
+  {
+    id: "qiluo",
+    jpName: "綺螺",
+    enName: "QILUO",
+    categoryJa: "攻略対象キャラクター",
+    categoryEn: "Romanceable characters",
+    titleJa: "悪夢を断つ反逆の剣",
+    titleEn: "Rebellion Nightmare Cutter",
+    introJa: "正義感が強く、真面目で誠実な青年。主人公に忠誠を誓い、その身を挺して守ろうとする。彼の願いは、主人公が悲しみや不安から解放され、心から幸せに生きてくれること。その剣は、主人公を苦しめるすべてのものを斬りはらうために振るわれる。",
+    introEn: "A serious, sincere young man with a strong sense of justice. He swears loyalty to you and tries to protect you with his own life. His wish is for you to be freed from sorrow and misfortune, and to live happily. His sword was crafted to cut away everything that causes you pain."
+  },
+  {
+    id: "bug",
+    jpName: "虫",
+    enName: "BUG",
+    categoryJa: "非攻略対象キャラクター",
+    categoryEn: "Non-Romanceable characters",
+    titleJa: "蜘蛛たちの使用人",
+    titleEn: "Servant of Weavers",
+    introJa: "八雲たちに仕える使用人。掃除や洗濯はもちろん、料理に至るまで屋敷の雑務全般を一手に担い常に忙しなく働いており、今日も主人たちに振り回されている様子。主人公のことを「お嬢様」と呼び丁寧に接してくれるが、彼らの話題になると、どこか怯えた表情を見せる。",
+    introEn: "A servant who works for Yakumo and the others. Single-handedly taking on all of the mansion's general chores from cleaning and laundry to cooking, he is constantly working restlessly, and today seems to be no exception as he is pushed around by his masters. He address you as \"Miss\" and treat you politely, yet whenever the conversation turns to them, a somewhat frightened expression crosses his face."
+  },
+  {
+    id: "ageha",
+    jpName: "アゲハ",
+    enName: "AGEHA",
+    categoryJa: "名前変更可能",
+    categoryEn: "Name Customizable",
+    titleJa: "運命の糸を辿る迷い人",
+    titleEn: "Follower of Fate",
+    introJa: "日々の生活の中で少しずつ心をすり減らしながら、ごく普通の会社員として生活していた。ある日突然、謎の男・八雲によって異世界へ連れ去られてしまう。悪夢のような異世界の中、出会いや選択を通して、やがて自分自身と向き合っていくことになる。",
+    introEn: "She had been living as an ordinary office worker, gradually wearing her heart down little by little through her daily routine. Then, all of a sudden one day, she is spirited away to another world by a mysterious man named Yakumo. Through the encounters and choices she makes in this nightmare-like realm, she eventually comes to face her true self."
+  }
+];
+
+const gallery = [
+  { id: "yakumo_01", variants: ["yakumo_01.jpg", "yakumo_01_diff1.jpg"] },
+  { id: "yakumo_02", variants: ["yakumo_02.jpg"] },
+  { id: "yakumo_03", variants: ["yakumo_03.jpg", "yakumo_03_diff1.jpg"] },
+  { id: "hal_01", variants: ["hal_01.jpg"] },
+  { id: "hal_02", variants: ["hal_02.jpg", "hal_02_diff1.jpg"] },
+  { id: "hal_lha_01", variants: ["hal_lha_01.jpg", "hal_lha_01_diff1.jpg"] },
+  { id: "itome_01", variants: ["itome_01.jpg", "itome_01_diff1.jpg"] },
+  { id: "itome_02", variants: ["itome_02.jpg", "itome_02_diff1.jpg", "itome_02_diff2.jpg"] },
+  { id: "itome_03", variants: ["itome_03.jpg"] },
+  { id: "lha_01", variants: ["lha_01.jpg"] },
+  { id: "lha_02", variants: ["lha_02.jpg", "lha_02_diff1.jpg"] },
+  { id: "qiluo_01", variants: ["qiluo_01.jpg", "qiluo_01_diff1.jpg", "qiluo_01_diff2.jpg"] },
+  { id: "qiluo_02", variants: ["qiluo_02.jpg", "qiluo_02_diff1.jpg"] },
+  { id: "qiluo_03", variants: ["qiluo_03.jpg", "qiluo_03_diff1.jpg"] },
+  { id: "bug_01", variants: ["bug_01.jpg", "bug_01_diff1.jpg"] }
+];
+
+const storyJa = [
+  "あなたは、どこにでもいるごく普通の会社員。",
+  "飲み会帰りの夜、ネオンの光に滲む街角で、この世のものとは思えないほど美しい男性と出会う。",
+  "精巧な人形のような、人ならざる妖しい美貌に息を呑んだ瞬間。ふいに身体が引き寄せられるような感覚に包まれ、気づけば見知らぬ惑星へと連れ去られていた。",
+  "そこは、毒性のガスが漂い、蜘蛛のような姿をしたエイリアンたちが支配する異世界。その中でも“上位種族”と呼ばれる五人の存在が、運命の糸を指先で操るように、自らの領域を静かに統べていた。",
+  "そして——この世界で人間は、あなただけ。彼らの体液なしには生きることすらできない、過酷な環境だった。",
+  "生き延びるために彼らに身を委ねるのか。それとも、この惑星からの脱出を選ぶのか。",
+  "異世界で紡いだ答えが、現実のあなたを救うのか、壊すのか——。"
+];
+const storyEn = [
+  "You are just an ordinary everyday office worker.",
+  "On a night heading home from a drinking party, on a street corner blurred with neon lights, you encounter a man so breathtakingly beautiful he doesn't seem of this world.",
+  "The moment you catch your breath at his uncanny, bewitching appearance like that of an intricate doll, you are suddenly enveloped in a sensation as if your body is being pulled in, and before you know it, you've been whisked away to an unknown world.",
+  "That place is an alien world thick with toxic gas, ruled by spider-like aliens. Among them, five humanoid beings known as the \"Higher Species\" quietly govern their own territories, as if manipulating threads of life at their fingertips.",
+  "And... in this world, you are the only human. It is a harsh environment where you cannot even survive without their bodily fluids.",
+  "Will you surrender yourself to them in order to survive? Or will you choose to escape this planet?",
+  "Will the answer you spin in this alien world save your reality or destroy it ?"
+];
+---
+
+<Layout lang={lang}>
+  <main class="site-shell" data-lang={lang}>
+    <header class="topbar">
+      <a class="header-logo" href={ja ? "/ja/" : "/en/"} aria-label="Dreamcatcher home">
+        <img src="/260710_rogo.png" alt="Dreamcatcher" />
+      </a>
+      <nav class="main-nav" aria-label={ja ? "メインナビゲーション" : "Main navigation"}>
+        <a href="#story">STORY</a>
+        <a href="#character">CHARACTER</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#download">DOWNLOAD</a>
+        <a href="#spec">SPEC</a>
+        <a href="#sns">SNS</a>
+      </nav>
+      <nav class="language-switch" aria-label={ja ? "言語切り替え" : "Language"}>
+        <a href="/ja/" class:list={{ active: ja }}>JP</a>
+        <span>|</span>
+        <a href="/en/" class:list={{ active: !ja }}>EN</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Dreamcatcher">
+      <img class="hero-logo" src="/260710_rogo.png" alt="Dreamcatcher" />
+    </section>
+
+    <section id="story" class="content-section story-section">
+      <h2 class="section-heading">STORY</h2>
+      <div class="story-copy">
+        {(ja ? storyJa : storyEn).map((paragraph, index) => (
+          <p class:list={{ emphasis: index === 6 }}>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+
+    <section id="character" class="content-section character-section">
+      <h2 class="section-heading">CHARACTER</h2>
+      <div class="character-select" aria-label={ja ? "キャラクター選択" : "Select a character"}>
+        {characters.map((character, index) => (
+          <button
+            type="button"
+            class:list={["character-icon-button", { selected: index === 0 }]}
+            data-character-select
+            data-character-id={character.id}
+            data-index={index}
+            aria-label={ja ? character.jpName : character.enName}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            <img
+              src={`/images/Character/${character.id}_icon_${index === 0 ? "active" : "inactive"}.svg`}
+              alt=""
+              data-icon-image
+            />
+          </button>
+        ))}
+      </div>
+
+      <div class="character-stage-wrap">
+        <button class="character-arrow prev" type="button" data-character-step="-1" aria-label={ja ? "前のキャラクター" : "Previous character"}>
+          <img src="/images/arrow-left.svg" alt="" />
+        </button>
+
+        {characters.map((character, index) => (
+          <article class:list={["character-stage", `character-${character.id}`]} data-character-panel data-index={index} hidden={index !== 0}>
+            <div class="character-art">
+              <img
+                class="character-sprite"
+                src={`/images/Character/${character.id}.png`}
+                alt={ja ? `${character.jpName}の立ち絵` : `${character.enName} character art`}
+              />
+              <img
+                class:list={["character-quote", ja ? "quote-ja" : "quote-en"]}
+                src={`/images/Quotes/${character.id}_${lang}.png`}
+                alt=""
+              />
+            </div>
+            <div class="character-profile">
+              <p class="character-category">{ja ? character.categoryJa : character.categoryEn}</p>
+              <h3>{ja ? character.jpName : character.enName}</h3>
+              {ja && <p class="character-romaji">{character.enName}</p>}
+              <p class="character-title">{ja ? character.titleJa : character.titleEn}</p>
+              <p class="character-intro">{ja ? character.introJa : character.introEn}</p>
+            </div>
+          </article>
+        ))}
+
+        <button class="character-arrow next" type="button" data-character-step="1" aria-label={ja ? "次のキャラクター" : "Next character"}>
+          <img src="/images/arrow-right.svg" alt="" />
+        </button>
+      </div>
+    </section>
+
+    <section id="gallery" class="content-section gallery-section">
+      <h2 class="section-heading">GALLERY</h2>
+      <div class="gallery-grid">
+        {gallery.map((item) => (
+          <button
+            class="gallery-thumb"
+            type="button"
+            data-gallery-open
+            data-id={item.id}
+            data-variants={JSON.stringify(item.variants)}
+            data-story-text={galleryStories[item.id as keyof typeof galleryStories]?.[ja ? "ja" : "en"] ?? ""}
+            aria-label={`${item.id} ${ja ? "スチルとSSを開く" : "Open still and story"}`}
+          >
+            <img src={`/images/Gallery/${item.variants[0]}`} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section id="spec" class="content-section spec-section">
+      <h2 class="section-heading">SPEC</h2>
+      <dl class="spec-list">
+        {ja ? (
+          <>
+            <div><dt>タイトル</dt><dd>Dreamcatcher</dd></div>
+            <div><dt>対応環境</dt><dd>PC（Windows / Mac）<br />ブラウザプレイ対応</dd></div>
+            <div><dt>ジャンル</dt><dd>女性向け恋愛ADV</dd></div>
+            <div><dt>対象年齢</dt><dd>18歳以上</dd></div>
+            <div><dt>発売予定</dt><dd>2027年</dd></div>
+          </>
+        ) : (
+          <>
+            <div><dt>Title</dt><dd>Dreamcatcher</dd></div>
+            <div><dt>Platform</dt><dd>Windows / Mac PC, Browser Compatible</dd></div>
+            <div><dt>Genre</dt><dd>Psychological Otome Visual Novel</dd></div>
+            <div><dt>Age Rating</dt><dd>18+</dd></div>
+            <div><dt>Release</dt><dd>Coming in 2027</dd></div>
+          </>
+        )}
+      </dl>
+    </section>
+
+    <section id="download" class="content-section download-section">
+      <h2 class="section-heading">DOWNLOAD</h2>
+      <p class="download-placeholder">Coming Soon</p>
+    </section>
+
+    <section id="sns" class="content-section sns-section">
+      <h2 class="section-heading">SNS</h2>
+      <div class="social-icons">
+        <a class="social-item" href="https://x.com/uloli8753" target="_blank" rel="noopener noreferrer" aria-label="X (Japanese posts)">
+          <img src="/images/X.svg" alt="" />
+          <span>X</span>
+          <small>JP</small>
+        </a>
+        <a class="social-item" href="https://bsky.app/profile/uloli853.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky (English posts)">
+          <img src="/images/Bluesky.svg" alt="" />
+          <span>Bluesky</span>
+          <small>EN</small>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2026 Dreamcatcher by uloli8753. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label={ja ? "閉じる" : "Close"}>×</button>
+    <div class="lightbox-content" role="dialog" aria-modal="true" aria-label={ja ? "スチル詳細" : "Still image detail"}>
+      <button class="lightbox-arrow" type="button" data-variant-step="-1" aria-label={ja ? "前の差分" : "Previous variation"} hidden>‹</button>
+      <img class="lightbox-image" data-lightbox-image src="" alt="" />
+      <button class="lightbox-arrow" type="button" data-variant-step="1" aria-label={ja ? "次の差分" : "Next variation"} hidden>›</button>
+      <div class="lightbox-story" data-lightbox-story hidden></div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const iconButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-character-select]"));
+  const characterPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-character-panel]"));
+  let activeCharacter = 0;
+
+  function setCharacter(index: number) {
+    if (!iconButtons.length) return;
+    activeCharacter = (index + iconButtons.length) % iconButtons.length;
+
+    iconButtons.forEach((button, buttonIndex) => {
+      const selected = buttonIndex === activeCharacter;
+      button.classList.toggle("selected", selected);
+      button.setAttribute("aria-pressed", selected ? "true" : "false");
+      const image = button.querySelector<HTMLImageElement>("[data-icon-image]");
+      if (image) {
+        const id = button.dataset.characterId || "yakumo";
+        image.src = `/images/Character/${id}_icon_${selected ? "active" : "inactive"}.svg`;
+      }
+    });
+
+    characterPanels.forEach((panel, panelIndex) => {
+      panel.hidden = panelIndex !== activeCharacter;
+    });
+  }
+
+  iconButtons.forEach((button) => {
+    button.addEventListener("click", () => setCharacter(Number(button.dataset.index)));
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-character-step]").forEach((button) => {
+    button.addEventListener("click", () => setCharacter(activeCharacter + Number(button.dataset.characterStep)));
+  });
+
+  const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
+  const lightboxImage = document.querySelector<HTMLImageElement>("[data-lightbox-image]");
+  const lightboxStory = document.querySelector<HTMLElement>("[data-lightbox-story]");
+  const variantButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-variant-step]"));
+  let currentVariants: string[] = [];
+  let currentVariant = 0;
+
+  function showVariant() {
+    if (!lightboxImage || !currentVariants.length) return;
+    lightboxImage.src = `/images/Gallery/${currentVariants[currentVariant]}`;
+    const hasVariants = currentVariants.length > 1;
+    variantButtons.forEach((button) => {
+      const step = Number(button.dataset.variantStep);
+      const atBoundary = step < 0 ? currentVariant === 0 : currentVariant === currentVariants.length - 1;
+      button.hidden = !hasVariants;
+      button.disabled = !hasVariants || atBoundary;
+      button.classList.toggle("is-muted", hasVariants && atBoundary);
+      button.setAttribute("aria-disabled", String(!hasVariants || atBoundary));
+    });
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    if (lightboxImage) lightboxImage.src = "";
+    if (lightboxStory) { lightboxStory.textContent = ""; lightboxStory.hidden = true; }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-gallery-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!lightbox) return;
+      currentVariants = JSON.parse(button.dataset.variants || "[]") as string[];
+      currentVariant = 0;
+      showVariant();
+
+      const story = button.dataset.storyText || "";
+      if (lightboxStory) {
+        lightboxStory.textContent = story;
+        lightboxStory.hidden = !story.trim();
+        lightboxStory.scrollTop = 0;
+      }
+
+      lightbox.hidden = false;
+      document.body.classList.add("lightbox-open");
+    });
+  });
+
+  variantButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!currentVariants.length) return;
+      const nextVariant = currentVariant + Number(button.dataset.variantStep);
+      if (nextVariant < 0 || nextVariant >= currentVariants.length) return;
+      currentVariant = nextVariant;
+      showVariant();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-lightbox-close]").forEach((button) => {
+    button.addEventListener("click", closeLightbox);
+  });
+
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLightbox();
+    if (lightbox && !lightbox.hidden && currentVariants.length > 1) {
+      if (event.key === "ArrowRight" && currentVariant < currentVariants.length - 1) {
+        currentVariant += 1;
+        showVariant();
+      }
+      if (event.key === "ArrowLeft" && currentVariant > 0) {
+        currentVariant -= 1;
+        showVariant();
+      }
+    }
+  });
+</script>
+
+
+<style>
+  .site-shell {
+    min-height: 100vh;
+    color: #eee8f0;
+    background-color: #050609;
+    background-image: url("/images/Background/background.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: clip;
+  }
+
+  .topbar {
+    min-height: 64px;
+    padding: 8px 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(28px, 4vw, 64px);
+    background: rgba(15, 8, 19, 0.94);
+    border-bottom: 1px solid rgba(177, 93, 164, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-sizing: border-box;
+  }
+
+  .header-logo {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: clamp(100px, 11vw, 150px);
+  }
+
+  .header-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .main-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: clamp(18px, 3.2vw, 48px);
+    padding-right: 70px;
+  }
+
+  .main-nav a,
+  .language-switch a {
+    color: #eee6ef;
+    text-decoration: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    transition: color 0.2s ease;
+  }
+
+  .main-nav a:hover,
+  .language-switch a:hover,
+  .language-switch a.active {
+    color: #d56bb4;
+  }
+
+  .language-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    right: 4.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: Georgia, serif;
+    font-size: 10px;
+    color: #8b7188;
+  }
+
+  .language-switch a {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    background-image: url("/images/Background/hero_banner.jpg");
+    background-size: 100% 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(184, 86, 157, 0.3);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4, 3, 10, 0.06), transparent 45%, rgba(4, 3, 10, 0.14));
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    position: absolute;
+    z-index: 1;
+    width: min(31vw, 390px);
+    max-height: 58%;
+    object-fit: contain;
+    right: 5%;
+    bottom: 7%;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,.8));
+  }
+
+  .content-section {
+    width: min(100% - 48px, 1060px);
+    margin: 0 auto;
+    padding: clamp(68px, 6.5vw, 92px) 0;
+    scroll-margin-top: 92px;
+  }
+
+  .section-heading {
+    margin: 0 0 34px;
+    text-align: center;
+    color: #b12d78;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 2.4vw, 31px);
+    font-weight: 600;
+    letter-spacing: 0.23em;
+    text-shadow: 0 0 16px rgba(166, 29, 112, .22);
+  }
+
+  .section-heading small {
+    display: block;
+    margin-bottom: 9px;
+    color: #86617e;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: .25em;
+  }
+
+  .story-copy {
+    max-width: 740px;
+    margin: 0 auto;
+    text-align: center;
+    font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 2.15;
+    letter-spacing: .06em;
+    color: #e4dce6;
+  }
+
+  .story-copy p {
+    margin: 0 0 22px;
+  }
+
+  .story-copy p.emphasis {
+    margin-top: 34px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: .1em;
+  }
+
+  .character-section {
+    width: min(100% - 48px, 1050px);
+  }
+
+  .character-select {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 930px;
+    margin: 0 auto 72px;
+  }
+
+  .character-icon-button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: 66px;
+    padding: 3px;
+    border: 1px solid rgba(151, 72, 157, .72);
+    background: rgba(9, 8, 14, .78);
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+
+  .character-icon-button:hover {
+    transform: translateY(-2px);
+    border-color: #d58bd8;
+  }
+
+  .character-icon-button.selected {
+    border: 2px solid #c56acb;
+    background: rgba(93, 39, 106, .26);
+    box-shadow: 0 0 12px rgba(164, 69, 183, .18);
+  }
+
+  .character-icon-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .character-stage-wrap {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    align-items: center;
+    padding: 0 54px;
+  }
+
+  .character-stage {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(260px, .88fr) minmax(360px, 1.12fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    animation: fade-in .28s ease both;
+  }
+
+  .character-stage[hidden] {
+    display: none;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .character-art {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+  }
+
+  .character-sprite {
+    display: block;
+    width: 100%;
+    height: 440px;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+    transform: translate(70px, 22px);
+  }
+
+  /* HAL and LHA are twins: compensate for the slightly different transparent
+     margins in their source PNGs so their visible figures have equal height. */
+  .character-hal .character-sprite {
+    transform: translate(70px, 22px) scale(1.03);
+  }
+
+  .character-lha .character-sprite {
+    transform: translate(70px, 22px) scale(1);
+  }
+
+  /* QILUO's source art has extra transparent margin; give the figure a subtle lift in size. */
+  .character-qiluo .character-sprite {
+    height: 470px;
+  }
+
+  .character-quote {
+    position: absolute;
+    left: 15%;
+    bottom: 7%;
+    width: auto;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.65));
+  }
+
+  /* Quote assets already contain their typography. Scale by one shared axis
+     per language so text size stays consistent while the image keeps its ratio. */
+  .character-quote.quote-ja {
+    width: 58px;
+    height: auto;
+  }
+
+  /* QILUO's Japanese quote is wider because it uses two vertical text columns.
+     Scale it proportionally so its glyphs remain close to the other characters. */
+  .character-qiluo .character-quote.quote-ja {
+    width: 81px;
+  }
+
+  /* HAL/LHA have especially tall quote images; lower them to clear the icon row. */
+  .character-hal .character-quote,
+  .character-lha .character-quote {
+    bottom: -1%;
+  }
+
+  .character-quote.quote-en {
+    height: 58px;
+    width: auto;
+    max-width: 78%;
+  }
+
+  .character-profile {
+    min-height: 290px;
+    padding: 26px 34px 30px;
+    background: rgba(12, 10, 15, .88);
+    border: 1px solid rgba(119, 100, 117, .32);
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    text-align: center;
+  }
+
+  .character-category {
+    margin: 0 0 8px;
+    color: #c7b7c8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+
+  .character-profile h3 {
+    margin: 0;
+    color: #b44b94;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3.2vw, 43px);
+    font-weight: 500;
+    letter-spacing: .14em;
+  }
+
+  .character-romaji {
+    margin: 2px 0 15px;
+    color: #a78ca6;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+  }
+
+  .character-title {
+    margin: 16px 0 18px;
+    padding: 10px 14px;
+    color: #fff;
+    background: linear-gradient(90deg, #45205d, #8c3d9b 48%, #45205d);
+    font-family: "Noto Serif JP", "Yu Mincho", Georgia, serif;
+    font-size: clamp(13px, 1.25vw, 16px);
+    letter-spacing: .12em;
+  }
+
+  .character-intro {
+    max-width: 560px;
+    margin: 0 auto;
+    color: #e6dfe7;
+    font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+    font-size: clamp(12px, .95vw, 14px);
+    line-height: 2;
+    letter-spacing: .025em;
+    white-space: normal;
+  }
+
+  .character-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 58px;
+    padding: 6px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  .character-arrow:hover {
+    opacity: .72;
+  }
+
+  .character-arrow.prev { left: 0; }
+  .character-arrow.next { right: 0; }
+
+  .character-arrow img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    width: min(100%, 900px);
+    margin: 0 auto;
+  }
+
+  .gallery-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid rgba(165, 111, 166, .18);
+    background: #100d14;
+    cursor: pointer;
+  }
+
+  .gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease, filter .35s ease;
+  }
+
+  .gallery-thumb:hover img {
+    transform: scale(1.045);
+    filter: brightness(1.12);
+  }
+
+  .spec-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .spec-section > .section-heading {
+    width: 100%;
+  }
+
+  .spec-list {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    color: #e5dce6;
+    font-family: "Noto Serif JP", "Yu Mincho", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: .04em;
+  }
+
+  .spec-list div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    margin: 0 0 13px;
+  }
+
+  .spec-list dt {
+    color: #c99abd;
+    text-align: left;
+  }
+
+  .spec-list dd {
+    margin: 0;
+  }
+
+  .download-section {
+    text-align: center;
+  }
+
+  .download-placeholder {
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+    color: #e5dce6;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(17px, 1.8vw, 22px);
+    letter-spacing: .18em;
+  }
+
+  .sns-section {
+    text-align: center;
+  }
+
+  .social-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+  }
+
+  .social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #eee;
+    font: 10px Georgia, serif;
+    letter-spacing: .12em;
+  }
+
+  .social-item img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  .social-item small {
+    margin-top: -3px;
+    color: #b99ab6;
+    font: 9px Georgia, serif;
+    letter-spacing: .14em;
+  }
+
+  .download-placeholder {
+    margin: 0;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e5dce6;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 2vw, 24px);
+    letter-spacing: .24em;
+    text-shadow: 0 0 14px rgba(177, 45, 120, .35);
+  }
+
+  .site-footer {
+    padding: 20px 18px 28px;
+    color: #9b8b9b;
+    text-align: center;
+    font: 9px Georgia, serif;
+    letter-spacing: .08em;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 64px 24px 44px;
+    background: rgba(2, 2, 5, .94);
+    backdrop-filter: blur(5px);
+    box-sizing: border-box;
+  }
+
+  .lightbox-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    grid-template-rows: minmax(0, auto) minmax(0, auto);
+    align-items: center;
+    gap: 14px 16px;
+    width: min(1120px, 96vw);
+    max-height: none;
+    min-height: 0;
+    margin: 0 auto;
+  }
+
+  .lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    grid-column: 2;
+    grid-row: 1;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+  }
+
+  .lightbox-arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 64px;
+    border: 1px solid rgba(198, 117, 197, .5);
+    background: rgba(46, 23, 53, .75);
+    color: #f2d9f2;
+    font: 38px Georgia, serif;
+    cursor: pointer;
+    grid-row: 1;
+  }
+
+  .lightbox-arrow:first-of-type { grid-column: 1; grid-row: 1; }
+  .lightbox-arrow:last-of-type { grid-column: 3; grid-row: 1; }
+  .lightbox-arrow[hidden] { display: none; }
+  .lightbox-arrow.is-muted {
+    opacity: .22;
+    cursor: default;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(230, 202, 230, .45);
+    border-radius: 50%;
+    background: rgba(20, 12, 24, .8);
+    color: #fff;
+    font: 30px/1 Georgia, serif;
+    cursor: pointer;
+  }
+
+  .lightbox-story {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(850px, 100%);
+    max-height: 54vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0 auto;
+    padding: 18px 24px;
+    border: 1px solid rgba(198, 117, 197, .25);
+    background: rgba(8, 6, 12, .82);
+    color: #eee4ef;
+    font-family: "Noto Serif JP", "Yu Mincho", Georgia, serif;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: .04em;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .lightbox-story[hidden] {
+    display: none;
+  }
+
+  :global(body.lightbox-open) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 760px) {
+    .site-shell {
+      background-image: url("/images/Background/background_SP.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .topbar {
+      min-height: 78px;
+      padding: 8px 12px 25px;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logo {
+      width: 76px;
+    }
+
+    .main-nav {
+      width: auto;
+      flex: 1 1 auto;
+      justify-content: flex-start;
+      gap: 9px 12px;
+      padding-right: 0;
+    }
+
+    .main-nav a {
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    .language-switch {
+      top: auto;
+      right: 14px;
+      bottom: 6px;
+      transform: none;
+    }
+
+    .hero {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      background-size: 100% 100%;
+      background-position: center center;
+    }
+
+    .hero-logo {
+      width: min(42vw, 230px);
+      right: 4%;
+      bottom: 6%;
+    }
+
+    .content-section,
+    .character-section {
+      width: min(100% - 34px, 620px);
+      padding-top: 60px;
+      padding-bottom: 60px;
+      scroll-margin-top: 88px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
+      font-size: 23px;
+    }
+
+    .story-copy {
+      font-size: 12px;
+      line-height: 2;
+      text-align: left;
+    }
+
+    .story-copy p {
+      margin-bottom: 18px;
+    }
+
+    .character-select {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 1px 10px;
+      margin-bottom: 48px;
+      scrollbar-width: thin;
+      scrollbar-color: #77417e transparent;
+    }
+
+    .character-icon-button {
+      flex: 0 0 68px;
+      height: 60px;
+    }
+
+    .character-stage-wrap {
+      min-height: 0;
+      display: block;
+      padding: 0 30px;
+    }
+
+    .character-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .character-art {
+      width: 100%;
+      min-height: 0;
+      height: min(108vw, 420px);
+    }
+
+    .character-sprite {
+      height: 100%;
+      max-width: 100%;
+    }
+
+    .character-quote {
+      left: 8%;
+      bottom: 4%;
+      max-width: none;
+    }
+
+    .character-quote.quote-ja {
+      width: clamp(44px, 14vw, 58px);
+      height: auto;
+    }
+
+    .character-quote.quote-en {
+      height: 42px;
+      width: auto;
+      max-width: 72%;
+    }
+
+    .character-sprite {
+      transform: translateY(12px);
+    }
+
+    .character-hal .character-sprite {
+      transform: translateY(12px) scale(1.03);
+    }
+
+    .character-lha .character-sprite {
+      transform: translateY(12px);
+    }
+
+    .character-qiluo .character-sprite {
+      height: 100%;
+      transform: translateY(12px) scale(1.04);
+    }
+
+    .character-hal .character-quote,
+    .character-lha .character-quote {
+      bottom: -1%;
+    }
+
+    .character-qiluo .character-quote.quote-ja {
+      width: clamp(62px, 20vw, 81px);
+    }
+
+    .character-profile {
+      min-height: 0;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 22px 18px 24px;
+    }
+
+    .character-profile h3 {
+      font-size: 30px;
+    }
+
+    .character-title {
+      margin: 13px 0 15px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .character-intro {
+      font-size: 12px;
+      line-height: 1.95;
+    }
+
+    .character-arrow {
+      top: 170px;
+      width: 26px;
+      height: 44px;
+    }
+
+    .character-arrow.prev { left: -2px; }
+    .character-arrow.next { right: -2px; }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .spec-list {
+      width: min(100%, 390px);
+      font-size: 12px;
+    }
+
+    .spec-list div {
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .social-icons {
+      gap: 42px;
+    }
+
+    .social-item img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .lightbox {
+      padding: 60px 12px 28px;
+    }
+
+    .lightbox-content {
+      width: 100%;
+      grid-template-columns: 28px minmax(0, 1fr) 28px;
+      gap: 5px;
+    }
+
+    .lightbox-image {
+      max-height: 42vh;
+    }
+    .lightbox-content {
+      max-height: none;
+      grid-template-rows: minmax(0, auto) minmax(0, auto);
+    }
+
+    .lightbox-arrow {
+      width: 28px;
+      height: 48px;
+      font-size: 27px;
+    }
+
+    .lightbox-story {
+      max-height: 68vh;
+      padding: 14px 12px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .main-nav {
+      gap: 9px 12px;
+    }
+    .main-nav a {
+      font-size: 8px;
+    }
+    .character-stage-wrap {
+      padding: 0 24px;
+    }
+    .character-profile {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+  }
+</style>
+
