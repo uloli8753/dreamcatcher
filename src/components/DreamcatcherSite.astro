@@ -1249,16 +1249,18 @@ const storyEn = [
 
     .character-select {
       display: flex;
-      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
       overflow-x: visible;
       padding: 2px 1px;
       margin-bottom: 42px;
     }
 
     .character-icon-button {
-      flex: 1 1 0;
+      flex: 0 0 calc((100% - 18px) / 4);
       min-width: 0;
-      height: 54px;
+      height: 68px;
     }
 
     .character-stage-wrap {
