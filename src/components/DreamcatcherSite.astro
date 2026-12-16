@@ -135,6 +135,7 @@ const storyEn = [
         <a href="#gallery">GALLERY</a>
         <a href="#download">DOWNLOAD</a>
         <a href="#spec">SPEC</a>
+        <a href="#news">NEWS</a>
         <a href="#sns">SNS</a>
       </nav>
       <nav class="language-switch" aria-label={ja ? "言語切り替え" : "Language"}>
@@ -259,6 +260,16 @@ const storyEn = [
           </>
         )}
       </dl>
+    </section>
+
+    <section id="news" class="content-section news-section">
+      <h2 class="section-heading">NEWS</h2>
+      <ul class="news-list">
+        <li>
+          <time datetime="2026-12-17">2026.12.17</time>
+          <p>{ja ? "公式サイトの公開に向けて準備中です。" : "The official website is coming soon."}</p>
+        </li>
+      </ul>
     </section>
 
     <section id="sns" class="content-section sns-section">
@@ -882,6 +893,35 @@ const storyEn = [
     text-align: center;
   }
 
+
+  .news-list {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(177, 93, 164, 0.35);
+  }
+
+  .news-list li {
+    display: flex;
+    gap: 28px;
+    align-items: baseline;
+    padding: 20px 8px;
+    border-bottom: 1px solid rgba(177, 93, 164, 0.35);
+  }
+
+  .news-list time {
+    flex: 0 0 auto;
+    color: #d56bb4;
+    font-size: 13px;
+    letter-spacing: .12em;
+  }
+
+  .news-list p {
+    margin: 0;
+    line-height: 1.8;
+  }
+
   .social-icons {
     display: flex;
     align-items: center;
@@ -1298,6 +1338,12 @@ const storyEn = [
     .character-profile {
       padding-left: 14px;
       padding-right: 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    .news-list li {
+      flex-direction: column;
+      gap: 6px;
     }
   }
 </style>
