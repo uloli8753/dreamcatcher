@@ -143,6 +143,9 @@ const storyEn = [
         <span>|</span>
         <a href="/en/" class:list={{ active: !ja }}>EN</a>
       </nav>
+      <button class="menu-button" type="button" data-menu-button aria-label={ja ? "メニューを開く" : "Open menu"} aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </header>
 
     <section class="hero" aria-label="Dreamcatcher">
@@ -303,6 +306,19 @@ const storyEn = [
 </Layout>
 
 <script>
+  const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]");
+  const topbar = document.querySelector<HTMLElement>(".topbar");
+  menuButton?.addEventListener("click", () => {
+    const open = topbar?.classList.toggle("menu-open") ?? false;
+    menuButton.setAttribute("aria-expanded", String(open));
+  });
+  document.querySelectorAll<HTMLAnchorElement>(".main-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      topbar?.classList.remove("menu-open");
+      menuButton?.setAttribute("aria-expanded", "false");
+    });
+  });
+
   const iconButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-character-select]"));
   const characterPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-character-panel]"));
   let activeCharacter = 0;
@@ -483,6 +499,10 @@ const storyEn = [
   .language-switch a:hover,
   .language-switch a.active {
     color: #d56bb4;
+  }
+
+  .menu-button {
+    display: none;
   }
 
   .language-switch {
@@ -1090,38 +1110,107 @@ const storyEn = [
     }
 
     .topbar {
-      min-height: 0;
-      padding: 10px 14px 12px;
-      justify-content: flex-start;
+      min-height: 64px;
+      padding: 8px 16px;
+      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
+      flex-wrap: nowrap;
+      gap: 12px;
     }
 
     .header-logo {
       width: 104px;
     }
 
-    .main-nav {
-      order: 3;
-      width: 100%;
-      flex: 1 1 100%;
-      justify-content: space-between;
-      flex-wrap: nowrap;
+    .menu-button {
+      position: relative;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       gap: 6px;
-      padding-right: 0;
+      width: 44px;
+      height: 44px;
+      margin-left: auto;
+      padding: 10px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: #eee6ef;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    .topbar.menu-open .menu-button span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .topbar.menu-open .menu-button span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .topbar.menu-open .menu-button span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .main-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 55;
+      width: min(78vw, 320px);
+      height: 100dvh;
+      flex: none;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      gap: 0;
+      padding: 96px 32px 120px;
+      background: rgba(15, 8, 19, 0.98);
+      border-left: 1px solid rgba(177, 93, 164, 0.35);
+      box-shadow: -18px 0 40px rgba(0, 0, 0, 0.45);
+      transform: translateX(105%);
+      transition: transform .35s ease;
+      box-sizing: border-box;
+    }
+
+    .topbar.menu-open .main-nav {
+      transform: translateX(0);
     }
 
     .main-nav a {
-      font-size: 9px;
-      letter-spacing: .06em;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(177, 93, 164, 0.22);
+      font-size: 15px;
+      letter-spacing: .18em;
       white-space: nowrap;
     }
 
     .language-switch {
-      position: static;
-      margin-left: auto;
-      transform: none;
+      position: fixed;
+      right: 0;
+      bottom: 36px;
+      z-index: 56;
+      width: min(78vw, 320px);
+      padding: 0 32px;
+      justify-content: flex-start;
+      transform: translateX(105%);
+      transition: transform .35s ease;
+      box-sizing: border-box;
+    }
+
+    .topbar.menu-open .language-switch {
+      transform: translateX(0);
+    }
+
+    .language-switch a {
+      font-size: 14px;
     }
 
     .hero {
