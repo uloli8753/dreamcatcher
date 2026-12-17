@@ -104,13 +104,21 @@ const gallery = [
 ];
 
 const storyJa = [
-  "あなたは、どこにでもいる\nごく普通の会社員。",
-  "飲み会帰りの夜、\nネオンの光に滲む街角で、\nこの世のものとは思えないほど\n美しい男性と出会う。",
-  "精巧な人形のような、\n人ならざる妖しい美貌に\n息を呑んだ瞬間。\nふいに身体が引き寄せられるような\n感覚に包まれ、\n気づけば見知らぬ惑星へと\n連れ去られていた。",
-  "そこは、毒性のガスが漂い、\n蜘蛛のような姿をした\nエイリアンたちが支配する異世界。\nその中でも“上位種族”と呼ばれる\n五人の存在が、\n運命の糸を指先で操るように、\n自らの領域を静かに統べていた。",
-  "そして——この世界で人間は、\nあなただけ。\n彼らの体液なしには\n生きることすらできない、\n過酷な環境だった。",
-  "生き延びるために\n彼らに身を委ねるのか。\nそれとも、この惑星からの\n脱出を選ぶのか。",
-  "異世界で紡いだ答えが、\n現実のあなたを救うのか、\n壊すのか——。"
+  "あなたは、どこにでもいるごく普通の会社員。
+飲み会帰りの夜、ネオンの光に滲む街角で、
+この世のものとは思えないほど美しい男性と出会う。",
+  "精巧な人形のような、人ならざる妖しい美貌に息を呑んだ瞬間。
+ふいに身体が引き寄せられるような感覚に包まれ、
+気づけば見知らぬ惑星へと連れ去られていた。",
+  "そこは、毒性のガスが漂い、
+蜘蛛のような姿をしたエイリアンたちが支配する異世界。
+その中でも“上位種族”と呼ばれる五人の存在が、
+運命の糸を指先で操るように、自らの領域を静かに統べていた。",
+  "そして——この世界で人間は、あなただけ。
+彼らの体液なしには生きることすらできない、過酷な環境だった。",
+  "生き延びるために彼らに身を委ねるのか。
+それとも、この惑星からの脱出を選ぶのか。",
+  "異世界で紡いだ答えが、現実のあなたを救うのか、壊すのか——。"
 ];
 const storyEn = [
   "You are just an ordinary everyday office worker.",
@@ -156,7 +164,7 @@ const storyEn = [
       <h2 class="section-heading">STORY</h2>
       <div class="story-copy">
         {(ja ? storyJa : storyEn).map((paragraph, index) => (
-          <p class:list={{ emphasis: index === 6 }}>
+          <p class:list={{ emphasis: index === (ja ? 5 : 6) }}>
             {paragraph.split("\n").map((line, lineIndex) => (
               <>{lineIndex > 0 && <br class="story-break" />}{line}</>
             ))}
@@ -1246,11 +1254,16 @@ const storyEn = [
     }
 
     .story-copy {
-      font-size: 12px;
+      font-size: min(11.5px, 2.95vw);
       line-height: 2;
+      letter-spacing: .01em;
       text-align: center;
       text-wrap: balance;
       word-break: auto-phrase;
+    }
+
+    [data-lang="ja"] .story-copy p {
+      white-space: nowrap;
     }
 
     .story-break {
