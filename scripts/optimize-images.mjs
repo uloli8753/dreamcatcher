@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = "public";
-async function walk(dir) {
+async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
     if (entry.isDirectory()) yield* walk(p);
