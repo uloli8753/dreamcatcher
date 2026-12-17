@@ -725,14 +725,24 @@ const storyEn = [
   /* Quote assets already contain their typography. Scale by one shared axis
      per language so text size stays consistent while the image keeps its ratio. */
   .character-quote.quote-ja {
-    width: 58px;
+    width: 50px;
     height: auto;
+    top: 12%;
+    bottom: auto;
+  }
+
+  .character-hal .character-quote.quote-ja,
+  .character-lha .character-quote.quote-ja,
+  .character-bug .character-quote.quote-ja,
+  .character-ageha .character-quote.quote-ja {
+    width: 48px;
   }
 
   /* QILUO's Japanese quote is wider because it uses two vertical text columns.
      Scale it proportionally so its glyphs remain close to the other characters. */
   .character-qiluo .character-quote.quote-ja {
-    width: 81px;
+    width: 70px;
+    left: 12%;
   }
 
   /* HAL/LHA have especially tall quote images; lower them to clear the icon row. */
@@ -742,9 +752,16 @@ const storyEn = [
   }
 
   .character-quote.quote-en {
-    height: 58px;
+    height: 34px;
     width: auto;
     max-width: 78%;
+    bottom: calc(7% + 60px);
+  }
+
+  .character-yakumo .character-quote.quote-en,
+  .character-lha .character-quote.quote-en,
+  .character-qiluo .character-quote.quote-en {
+    height: 68px;
   }
 
   .character-profile {
