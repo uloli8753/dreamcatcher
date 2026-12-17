@@ -91,9 +91,9 @@ const gallery = [
   { id: "yakumo_03", variants: ["yakumo_03.jpg", "yakumo_03_diff1.jpg"] },
   { id: "hal_01", variants: ["hal_01.jpg"] },
   { id: "hal_02", variants: ["hal_02.jpg", "hal_02_diff1.jpg"] },
-  { id: "hal_lha_01", variants: ["hal_lha_01.jpg", "hal_lha_01_diff1.jpg"] },
+  { id: "hal_lha_01", adult: true, variants: ["hal_lha_01.jpg", "hal_lha_01_diff1.jpg"] },
   { id: "itome_01", variants: ["itome_01.jpg", "itome_01_diff1.jpg"] },
-  { id: "itome_02", variants: ["itome_02.jpg", "itome_02_diff1.jpg", "itome_02_diff2.jpg"] },
+  { id: "itome_02", adult: true, variants: ["itome_02.jpg", "itome_02_diff1.jpg", "itome_02_diff2.jpg"] },
   { id: "itome_03", variants: ["itome_03.jpg"] },
   { id: "lha_01", variants: ["lha_01.jpg"] },
   { id: "lha_02", variants: ["lha_02.jpg", "lha_02_diff1.jpg"] },
@@ -226,15 +226,17 @@ const storyEn = [
       <div class="gallery-grid">
         {gallery.map((item) => (
           <button
-            class="gallery-thumb"
+            class:list={["gallery-thumb", { "is-adult": item.adult }]}
             type="button"
             data-gallery-open
             data-id={item.id}
+            data-adult={item.adult ? "true" : undefined}
             data-variants={JSON.stringify(item.variants)}
             data-story-text={galleryStories[item.id as keyof typeof galleryStories]?.[ja ? "ja" : "en"] ?? ""}
             aria-label={`${item.id} ${ja ? "スチルとSSを開く" : "Open still and story"}`}
           >
             <img src={`/images/Gallery/${item.variants[0]}`} alt="" loading="lazy" />
+            {item.adult && <span class="adult-cover" aria-hidden="true"><span class="adult-mark">18</span></span>}
           </button>
         ))}
       </div>
@@ -301,7 +303,7 @@ const storyEn = [
     <button class="lightbox-close" type="button" data-lightbox-close aria-label={ja ? "閉じる" : "Close"}>×</button>
     <div class="lightbox-content" role="dialog" aria-modal="true" aria-label={ja ? "スチル詳細" : "Still image detail"}>
       <button class="lightbox-arrow" type="button" data-variant-step="-1" aria-label={ja ? "前の差分" : "Previous variation"} hidden>‹</button>
-      <div class="lightbox-image-wrap"><img class="lightbox-image" data-lightbox-image src="" alt="" /><div class="lightbox-diff" data-lightbox-diff hidden>{ja ? "◆差分あり" : "◆ Variants available"}</div></div>
+      <div class="lightbox-image-wrap"><img class="lightbox-image" data-lightbox-image src="" alt="" /><button class="lightbox-adult-cover" type="button" data-adult-reveal hidden><span class="adult-mark">18</span><span>{ja ? "18歳以上です。クリックで表示" : "I am 18+. Click to view"}</span></button><div class="lightbox-diff" data-lightbox-diff hidden>{ja ? "◆差分あり" : "◆ Variants available"}</div></div>
       <button class="lightbox-arrow" type="button" data-variant-step="1" aria-label={ja ? "次の差分" : "Next variation"} hidden>›</button>
       <div class="lightbox-story" data-lightbox-story hidden></div>
     </div>
@@ -358,6 +360,9 @@ const storyEn = [
   const lightboxImage = document.querySelector<HTMLImageElement>("[data-lightbox-image]");
   const lightboxStory = document.querySelector<HTMLElement>("[data-lightbox-story]");
   const lightboxDiff = document.querySelector<HTMLElement>("[data-lightbox-diff]");
+  const adultCover = document.querySelector<HTMLButtonElement>("[data-adult-reveal]");
+  const revealedAdult = new Set<string>();
+  let currentId = "";
   const variantButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-variant-step]"));
   let currentVariants: string[] = [];
   let currentVariant = 0;
@@ -366,7 +371,14 @@ const storyEn = [
     if (!lightboxImage || !currentVariants.length) return;
     lightboxImage.src = `/images/Gallery/${currentVariants[currentVariant]}`;
     const hasVariants = currentVariants.length > 1;
-    variantButtons.forEach((button) => {
+    adultCover?.addEventListener("click", () => {
+    revealedAdult.add(currentId);
+    adultCover.hidden = true;
+    lightboxImage?.classList.remove("is-covered");
+    document.querySelector(`[data-gallery-open][data-id="${currentId}"]`)?.classList.add("is-revealed");
+  });
+
+  variantButtons.forEach((button) => {
       const step = Number(button.dataset.variantStep);
       const atBoundary = step < 0 ? currentVariant === 0 : currentVariant === currentVariants.length - 1;
       button.hidden = !hasVariants;
@@ -387,7 +399,11 @@ const storyEn = [
   document.querySelectorAll<HTMLButtonElement>("[data-gallery-open]").forEach((button) => {
     button.addEventListener("click", () => {
       if (!lightbox) return;
+      currentId = button.dataset.id || "";
       currentVariants = JSON.parse(button.dataset.variants || "[]") as string[];
+      const needsCover = button.dataset.adult === "true" && !revealedAdult.has(currentId);
+      if (adultCover) adultCover.hidden = !needsCover;
+      lightboxImage?.classList.toggle("is-covered", needsCover);
       if (lightboxDiff) lightboxDiff.hidden = currentVariants.length <= 1;
       currentVariant = 0;
       showVariant();
@@ -888,6 +904,58 @@ const storyEn = [
     transform: scale(1.045);
     filter: brightness(1.12);
   }
+
+  .gallery-thumb.is-adult:not(.is-revealed) img {
+    filter: grayscale(1) brightness(.55) blur(2px);
+  }
+
+  .gallery-thumb.is-adult:not(.is-revealed):hover img {
+    filter: grayscale(1) brightness(.65) blur(2px);
+  }
+
+  .adult-cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(40, 40, 46, .45);
+  }
+
+  .gallery-thumb.is-revealed .adult-cover { display: none; }
+
+  .adult-mark {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 3px solid rgba(255,255,255,.85);
+    border-radius: 50%;
+    color: rgba(255,255,255,.9);
+    font: 700 22px Georgia, serif;
+    opacity: .75;
+  }
+
+  .lightbox-image.is-covered {
+    filter: grayscale(1) brightness(.55) blur(3px);
+  }
+
+  .lightbox-adult-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border: 0;
+    background: rgba(40, 40, 46, .45);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: .08em;
+    cursor: pointer;
+  }
+
+  .lightbox-adult-cover[hidden] { display: none; }
 
   .spec-section {
     display: flex;
