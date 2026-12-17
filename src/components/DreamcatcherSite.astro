@@ -112,12 +112,11 @@ const storyJa = [
   "異世界で紡いだ答えが、現実のあなたを救うのか、壊すのか——。"
 ];
 const storyEn = [
-  "You are just an ordinary everyday office worker.",
-  "On a night heading home from a drinking party, on a street corner blurred with neon lights, you encounter a man so breathtakingly beautiful he doesn't seem of this world.",
-  "The moment you catch your breath at his uncanny, bewitching appearance like that of an intricate doll, you are suddenly enveloped in a sensation as if your body is being pulled in, and before you know it, you've been whisked away to an unknown world.",
-  "That place is an alien world thick with toxic gas, ruled by spider-like aliens. Among them, five humanoid beings known as the \"Higher Species\" quietly govern their own territories, as if manipulating threads of life at their fingertips.",
-  "And... in this world, you are the only human. It is a harsh environment where you cannot even survive without their bodily fluids.",
-  "Will you surrender yourself to them in order to survive? Or will you choose to escape this planet?",
+  "You are just an ordinary everyday office worker.\nOn a night heading home from a drinking party, on a street corner blurred with neon lights,\nyou encounter a man so breathtakingly beautiful he doesn't seem of this world.",
+  "The moment you catch your breath at his uncanny, bewitching appearance like that of an intricate doll\nyou are suddenly enveloped in a sensation as if your body is being pulled in,\nand before you know it, you've been whisked away to an unknown world.",
+  "That place is an alien world thick with toxic gas,\nruled by spider-like aliens.\nAmong them, five humanoid beings known as the \"Higher Species\"\nquietly govern their own territories, as if manipulating threads of life at their fingertips.",
+  "And... in this world, you are the only human.\nIt is a harsh environment where you cannot even survive without their bodily fluids.",
+  "Will you surrender yourself to them in order to survive?\nOr will you choose to escape this planet?",
   "Will the answer you spin in this alien world save your reality or destroy it?"
 ];
 ---
@@ -155,7 +154,7 @@ const storyEn = [
       <h2 class="section-heading">STORY</h2>
       <div class="story-copy">
         {(ja ? storyJa : storyEn).map((paragraph, index) => (
-          <p class:list={{ emphasis: index === (ja ? 5 : 6) }}>
+          <p class:list={{ emphasis: index === 5 }}>
             {paragraph.split("\n").map((line, lineIndex) => (
               <>{lineIndex > 0 && <br class="story-break" />}{line}</>
             ))}
