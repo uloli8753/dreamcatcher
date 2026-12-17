@@ -4,6 +4,7 @@ import galleryStories from "../data/galleryStories.json";
 
 const { lang = "ja" } = Astro.props;
 const ja = lang === "ja";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const characters = [
   {
@@ -122,10 +123,10 @@ const storyEn = [
 ---
 
 <Layout lang={lang}>
-  <main class="site-shell" data-lang={lang}>
+  <main class="site-shell" data-lang={lang} data-base={base} style={`--bg: url("${base}/images/Background/background.png"); --bg-sp: url("${base}/images/Background/background_SP.png"); --hero: url("${base}/images/Background/hero_banner.jpg")`}>
     <header class="topbar">
-      <a class="header-logo" href={ja ? "/ja/" : "/en/"} aria-label="Dreamcatcher home">
-        <img src="/260710_rogo.png" alt="Dreamcatcher" />
+      <a class="header-logo" href={ja ? `${base}/ja/` : `${base}/en/`} aria-label="Dreamcatcher home">
+        <img src={`${base}/260710_rogo.png`} alt="Dreamcatcher" />
       </a>
       <nav class="main-nav" aria-label={ja ? "メインナビゲーション" : "Main navigation"}>
         <a href="#story">STORY</a>
@@ -137,9 +138,9 @@ const storyEn = [
         <a href="#sns">SNS</a>
       </nav>
       <nav class="language-switch" aria-label={ja ? "言語切り替え" : "Language"}>
-        <a href="/ja/" class:list={{ active: ja }}>JP</a>
+        <a href={`${base}/ja/`} class:list={{ active: ja }}>JP</a>
         <span>|</span>
-        <a href="/en/" class:list={{ active: !ja }}>EN</a>
+        <a href={`${base}/en/`} class:list={{ active: !ja }}>EN</a>
       </nav>
       <button class="menu-button" type="button" data-menu-button aria-label={ja ? "メニューを開く" : "Open menu"} aria-expanded="false">
         <span></span><span></span><span></span>
@@ -147,7 +148,7 @@ const storyEn = [
     </header>
 
     <section class="hero" aria-label="Dreamcatcher">
-      <img class="hero-logo" src="/260710_rogo.png" alt="Dreamcatcher" />
+      <img class="hero-logo" src={`${base}/260710_rogo.png`} alt="Dreamcatcher" />
     </section>
 
     <section id="story" class="content-section story-section">
@@ -177,7 +178,7 @@ const storyEn = [
             aria-pressed={index === 0 ? "true" : "false"}
           >
             <img
-              src={`/images/Character/${character.id}_icon_${index === 0 ? "active" : "inactive"}.svg`}
+              src={`${base}/images/Character/${character.id}_icon_${index === 0 ? "active" : "inactive"}.svg`}
               alt=""
               data-icon-image
             />
@@ -187,7 +188,7 @@ const storyEn = [
 
       <div class="character-stage-wrap">
         <button class="character-arrow prev" type="button" data-character-step="-1" aria-label={ja ? "前のキャラクター" : "Previous character"}>
-          <img src="/images/arrow-left.svg" alt="" />
+          <img src={`${base}/images/arrow-left.svg`} alt="" />
         </button>
 
         {characters.map((character, index) => (
@@ -195,12 +196,12 @@ const storyEn = [
             <div class="character-art">
               <img
                 class="character-sprite"
-                src={`/images/Character/${character.id}.png`}
+                src={`${base}/images/Character/${character.id}.png`}
                 alt={ja ? `${character.jpName}の立ち絵` : `${character.enName} character art`}
               />
               <img
                 class:list={["character-quote", ja ? "quote-ja" : "quote-en"]}
-                src={`/images/Quotes/${character.id}_${lang}.png`}
+                src={`${base}/images/Quotes/${character.id}_${lang}.png`}
                 alt=""
               />
             </div>
@@ -215,7 +216,7 @@ const storyEn = [
         ))}
 
         <button class="character-arrow next" type="button" data-character-step="1" aria-label={ja ? "次のキャラクター" : "Next character"}>
-          <img src="/images/arrow-right.svg" alt="" />
+          <img src={`${base}/images/arrow-right.svg`} alt="" />
         </button>
       </div>
     </section>
@@ -234,7 +235,7 @@ const storyEn = [
             data-story-text={galleryStories[item.id as keyof typeof galleryStories]?.[ja ? "ja" : "en"] ?? ""}
             aria-label={`${item.id} ${ja ? "スチルとSSを開く" : "Open still and story"}`}
           >
-            <img src={`/images/Gallery/${item.variants[0]}`} alt="" loading="lazy" />
+            <img src={`${base}/images/Gallery/${item.variants[0]}`} alt="" loading="lazy" />
             {item.adult && <span class="adult-cover" aria-hidden="true"><span class="adult-mark">R18</span></span>}
           </button>
         ))}
@@ -283,11 +284,11 @@ const storyEn = [
       <h2 class="section-heading">SNS</h2>
       <div class="social-icons">
         <a class="social-item" href="https://x.com/uloli8753" target="_blank" rel="noopener noreferrer" aria-label="X (Japanese posts)">
-          <img src="/images/X.svg" alt="" />
+          <img src={`${base}/images/X.svg`} alt="" />
           <small>JP</small>
         </a>
         <a class="social-item" href="https://bsky.app/profile/uloli853.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky (English posts)">
-          <img src="/images/Bluesky.svg" alt="" />
+          <img src={`${base}/images/Bluesky.svg`} alt="" />
           <small>EN</small>
         </a>
       </div>
@@ -310,6 +311,7 @@ const storyEn = [
 </Layout>
 
 <script>
+  const base = document.querySelector<HTMLElement>(".site-shell")?.dataset.base || "";
   const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]");
   const topbar = document.querySelector<HTMLElement>(".topbar");
   menuButton?.addEventListener("click", () => {
@@ -338,7 +340,7 @@ const storyEn = [
       const image = button.querySelector<HTMLImageElement>("[data-icon-image]");
       if (image) {
         const id = button.dataset.characterId || "yakumo";
-        image.src = `/images/Character/${id}_icon_${selected ? "active" : "inactive"}.svg`;
+        image.src = `${base}/images/Character/${id}_icon_${selected ? "active" : "inactive"}.svg`;
       }
     });
 
@@ -368,7 +370,7 @@ const storyEn = [
 
   function showVariant() {
     if (!lightboxImage || !currentVariants.length) return;
-    lightboxImage.src = `/images/Gallery/${currentVariants[currentVariant]}`;
+    lightboxImage.src = `${base}/images/Gallery/${currentVariants[currentVariant]}`;
     const hasVariants = currentVariants.length > 1;
     adultCover?.addEventListener("click", () => {
     revealedAdult.add(currentId);
@@ -458,7 +460,7 @@ const storyEn = [
     min-height: 100vh;
     color: #eee8f0;
     background-color: #050609;
-    background-image: url("/images/Background/background.png");
+    background-image: var(--bg);
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -548,7 +550,7 @@ const storyEn = [
     width: 100%;
     aspect-ratio: 16 / 9;
     height: auto;
-    background-image: url("/images/Background/hero_banner.jpg");
+    background-image: var(--hero);
     background-size: 100% 100%;
     background-position: center center;
     background-repeat: no-repeat;
@@ -1258,7 +1260,7 @@ const storyEn = [
 
   @media (max-width: 760px) {
     .site-shell {
-      background-image: url("/images/Background/background_SP.png");
+      background-image: var(--bg-sp);
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
