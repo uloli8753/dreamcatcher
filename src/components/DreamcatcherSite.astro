@@ -1318,9 +1318,20 @@ const storyEn = [
     }
 
     .character-quote.quote-en {
-      height: 42px;
+      left: 50%;
+      bottom: 5%;
+      height: 26px;
       width: auto;
-      max-width: 72%;
+      max-width: 92%;
+      transform: translateX(-50%);
+    }
+
+    /* Two-line English quotes need twice the height so their lettering
+       matches the one-line quotes. */
+    .character-yakumo .character-quote.quote-en,
+    .character-lha .character-quote.quote-en,
+    .character-qiluo .character-quote.quote-en {
+      height: 52px;
     }
 
     .character-sprite {
