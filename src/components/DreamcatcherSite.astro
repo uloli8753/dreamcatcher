@@ -210,7 +210,7 @@ const storyEn = [
               <h3>{ja ? character.jpName : character.enName}</h3>
               {ja && <p class="character-romaji">{character.enName}</p>}
               <p class="character-title">{ja ? character.titleJa : character.titleEn}</p>
-              <p class="character-intro">{(ja ? character.introJa : character.introEn).split("\n").map((line, i, arr) => (<>{line}{i < arr.length - 1 && <br class="intro-break" />}</>))}</p>
+              <p class:list={["character-intro", ja ? "intro-ja" : "intro-en"]}>{(ja ? character.introJa : character.introEn).split("\n").map((line, i, arr) => (<>{line}{i < arr.length - 1 && <br class="intro-break" />}</>))}</p>
             </div>
           </article>
         ))}
@@ -1445,8 +1445,12 @@ const storyEn = [
     }
 
     .character-intro {
-      font-size: min(11px, 2.9vw);
+      font-size: 12px;
       line-height: 1.95;
+    }
+
+    .character-intro.intro-ja {
+      font-size: min(11px, 2.9vw);
       white-space: nowrap;
     }
 
