@@ -1376,6 +1376,27 @@ const storyEn = [
       width: clamp(62px, 20vw, 81px);
     }
 
+    /* Japanese quotes: nudge onto the standing art and even out glyph size.
+       Longer quotes (HAL/LHA) render smaller, the short one (AGEHA) larger. */
+    .character-stage .character-quote.quote-ja {
+      left: 13%;
+      bottom: 4%;
+    }
+
+    .character-hal .character-quote.quote-ja,
+    .character-lha .character-quote.quote-ja {
+      width: clamp(52px, 16.5vw, 66px);
+    }
+
+    .character-bug .character-quote.quote-ja {
+      width: clamp(42px, 13vw, 54px);
+    }
+
+    .character-ageha .character-quote.quote-ja {
+      width: clamp(38px, 11.5vw, 48px);
+      bottom: 10%;
+    }
+
     .character-profile {
       min-height: 0;
       width: 100%;
