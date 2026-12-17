@@ -303,6 +303,7 @@ const storyEn = [
       <button class="lightbox-arrow" type="button" data-variant-step="-1" aria-label={ja ? "前の差分" : "Previous variation"} hidden>‹</button>
       <img class="lightbox-image" data-lightbox-image src="" alt="" />
       <button class="lightbox-arrow" type="button" data-variant-step="1" aria-label={ja ? "次の差分" : "Next variation"} hidden>›</button>
+      <div class="lightbox-diff" data-lightbox-diff hidden>{ja ? "◆差分あり" : "◆ Variants available"}</div>
       <div class="lightbox-story" data-lightbox-story hidden></div>
     </div>
   </div>
@@ -357,6 +358,7 @@ const storyEn = [
   const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
   const lightboxImage = document.querySelector<HTMLImageElement>("[data-lightbox-image]");
   const lightboxStory = document.querySelector<HTMLElement>("[data-lightbox-story]");
+  const lightboxDiff = document.querySelector<HTMLElement>("[data-lightbox-diff]");
   const variantButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-variant-step]"));
   let currentVariants: string[] = [];
   let currentVariant = 0;
@@ -387,6 +389,7 @@ const storyEn = [
     button.addEventListener("click", () => {
       if (!lightbox) return;
       currentVariants = JSON.parse(button.dataset.variants || "[]") as string[];
+      if (lightboxDiff) lightboxDiff.hidden = currentVariants.length <= 1;
       currentVariant = 0;
       showVariant();
 
@@ -1045,7 +1048,7 @@ const storyEn = [
     position: relative;
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) 48px;
-    grid-template-rows: minmax(0, auto) minmax(0, auto);
+    grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(0, auto);
     align-items: center;
     gap: 14px 16px;
     width: min(1120px, 96vw);
@@ -1100,9 +1103,20 @@ const storyEn = [
     cursor: pointer;
   }
 
-  .lightbox-story {
+  .lightbox-diff {
     grid-column: 2;
     grid-row: 2;
+    justify-self: end;
+    color: #e5dce6;
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  .lightbox-diff[hidden] { display: none; }
+
+  .lightbox-story {
+    grid-column: 2;
+    grid-row: 3;
     width: min(850px, 100%);
     max-height: 54vh;
     overflow-y: auto;
@@ -1506,7 +1520,7 @@ const storyEn = [
     }
     .lightbox-content {
       max-height: none;
-      grid-template-rows: minmax(0, auto) minmax(0, auto);
+      grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(0, auto);
     }
 
     .lightbox-arrow {
