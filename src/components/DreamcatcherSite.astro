@@ -301,9 +301,8 @@ const storyEn = [
     <button class="lightbox-close" type="button" data-lightbox-close aria-label={ja ? "閉じる" : "Close"}>×</button>
     <div class="lightbox-content" role="dialog" aria-modal="true" aria-label={ja ? "スチル詳細" : "Still image detail"}>
       <button class="lightbox-arrow" type="button" data-variant-step="-1" aria-label={ja ? "前の差分" : "Previous variation"} hidden>‹</button>
-      <img class="lightbox-image" data-lightbox-image src="" alt="" />
+      <div class="lightbox-image-wrap"><img class="lightbox-image" data-lightbox-image src="" alt="" /><div class="lightbox-diff" data-lightbox-diff hidden>{ja ? "◆差分あり" : "◆ Variants available"}</div></div>
       <button class="lightbox-arrow" type="button" data-variant-step="1" aria-label={ja ? "次の差分" : "Next variation"} hidden>›</button>
-      <div class="lightbox-diff" data-lightbox-diff hidden>{ja ? "◆差分あり" : "◆ Variants available"}</div>
       <div class="lightbox-story" data-lightbox-story hidden></div>
     </div>
   </div>
@@ -1048,7 +1047,7 @@ const storyEn = [
     position: relative;
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) 48px;
-    grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(0, auto);
+    grid-template-rows: minmax(0, auto) minmax(0, auto);
     align-items: center;
     gap: 14px 16px;
     width: min(1120px, 96vw);
@@ -1057,13 +1056,20 @@ const storyEn = [
     margin: 0 auto;
   }
 
-  .lightbox-image {
-    display: block;
-    width: 100%;
-    max-height: 52vh;
-    object-fit: contain;
+  .lightbox-image-wrap {
+    position: relative;
     grid-column: 2;
     grid-row: 1;
+    justify-self: center;
+    max-width: 100%;
+  }
+
+  .lightbox-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
     box-shadow: 0 10px 40px rgba(0,0,0,.5);
   }
 
@@ -1104,19 +1110,21 @@ const storyEn = [
   }
 
   .lightbox-diff {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: end;
+    position: absolute;
+    right: 0;
+    bottom: -24px;
     color: #e5dce6;
     font-size: 12px;
     letter-spacing: .08em;
+    white-space: nowrap;
   }
 
   .lightbox-diff[hidden] { display: none; }
 
   .lightbox-story {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 2;
+    margin-top: 10px;
     width: min(850px, 100%);
     max-height: 54vh;
     overflow-y: auto;
@@ -1520,7 +1528,7 @@ const storyEn = [
     }
     .lightbox-content {
       max-height: none;
-      grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(0, auto);
+      grid-template-rows: minmax(0, auto) minmax(0, auto);
     }
 
     .lightbox-arrow {
