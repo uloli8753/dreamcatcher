@@ -31,7 +31,7 @@ for await (const file of walk(root)) {
   const matches = [...svg.matchAll(/data:image\/(png|jpeg|jpg);base64,([A-Za-z0-9+/=]+)/g)];
   for (const m of matches) {
     const buf = Buffer.from(m[2], "base64");
-    const out = await sharp(buf).resize({ width: 512, height: 512, fit: "inside", withoutEnlargement: true }).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer();
+    const out = await sharp(buf).resize({ width: 1024, height: 1024, fit: "inside", withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer();
     svg = svg.replace(m[0], "data:image/png;base64," + out.toString("base64"));
   }
   if (matches.length) {
