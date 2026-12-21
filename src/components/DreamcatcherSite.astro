@@ -573,10 +573,9 @@ const storyEn = [
   .hero {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
+    height: min(56.25vw, 88vh);
     background-image: var(--hero);
-    background-size: 100% 100%;
+    background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     border-bottom: 1px solid rgba(184, 86, 157, 0.3);
@@ -613,7 +612,7 @@ const storyEn = [
   }
 
   .content-section {
-    width: min(100% - 48px, 1060px);
+    width: min(100% - 48px, 1180px);
     margin: 0 auto;
     padding: clamp(68px, 6.5vw, 92px) 0;
     scroll-margin-top: 132px;
@@ -644,7 +643,7 @@ const storyEn = [
     margin: 0 auto;
     text-align: center;
     font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-size: clamp(12px, 1vw, 14px);
+    font-size: clamp(13px, 1.05vw, 16px);
     line-height: 2.15;
     letter-spacing: .06em;
     color: #e4dce6;
