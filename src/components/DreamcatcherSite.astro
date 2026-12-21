@@ -476,15 +476,22 @@ const storyEn = [
 
 <style>
   .site-shell {
+    position: relative;
     min-height: 100vh;
     color: #eee8f0;
     background-color: #050609;
+    overflow-x: clip;
+  }
+
+  .site-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background-image: var(--bg);
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
-    overflow-x: clip;
   }
 
   .topbar {
@@ -1332,12 +1339,11 @@ const storyEn = [
   }
 
   @media (max-width: 760px) {
-    .site-shell {
+    .site-shell::before {
       background-image: var(--bg-sp);
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      background-attachment: fixed;
     }
 
     .topbar {
