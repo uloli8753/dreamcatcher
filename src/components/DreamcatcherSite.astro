@@ -293,16 +293,16 @@ const storyEn = [
 
     <section id="sns" class="content-section sns-section">
       <h2 class="section-heading">SNS</h2>
-      <div class="social-icons">
-        <a class="social-item" href="https://x.com/uloli8753" target="_blank" rel="noopener noreferrer" aria-label="X (Japanese posts)">
-          <svg class="social-svg" viewBox="0 0 21 20" aria-hidden="true"><path d="M15.8824 0H18.9748L12.2189 8.07251L20.1667 19.0574H13.9436L9.06953 12.3951L3.49245 19.0574H0.398229L7.62431 10.4229L0 0H6.38102L10.7868 6.08957L15.8824 0ZM14.7971 17.1223H16.5106L5.44994 1.83342H3.61117L14.7971 17.1223Z" fill="#ffffff"/></svg>
+      <div class="dc-link-row">
+        <a class="dc-link-item" href="https://x.com/uloli8753" target="_blank" rel="noopener noreferrer" aria-label="X (Japanese posts)">
+          <svg class="dc-link-svg" viewBox="0 0 21 20" aria-hidden="true"><path d="M15.8824 0H18.9748L12.2189 8.07251L20.1667 19.0574H13.9436L9.06953 12.3951L3.49245 19.0574H0.398229L7.62431 10.4229L0 0H6.38102L10.7868 6.08957L15.8824 0ZM14.7971 17.1223H16.5106L5.44994 1.83342H3.61117L14.7971 17.1223Z" fill="#ffffff"/></svg>
           <small>JP</small>
         </a>
-        <a class="social-item" href="https://bsky.app/profile/uloli853.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky (English posts)">
-          <svg class="social-svg" viewBox="0 0 22 19" aria-hidden="true"><path d="M4.60986 1.27826C7.04805 3.1346 9.67059 6.89848 10.6335 8.9184C11.5964 6.89863 14.2188 3.13456 16.6571 1.27826C18.4163 -0.0612041 21.2668 -1.0976 21.2668 2.20027C21.2668 2.8589 20.8944 7.73311 20.6761 8.52442C19.9169 11.2755 17.1508 11.9772 14.6902 11.5525C18.9912 12.2949 20.0854 14.7539 17.7224 17.2129C13.2348 21.8831 11.2724 16.0412 10.7693 14.5443C10.6772 14.2699 10.634 14.1415 10.6334 14.2506C10.6328 14.1415 10.5896 14.2699 10.4974 14.5443C9.9946 16.0412 8.03224 21.8832 3.54435 17.2129C1.1814 14.7539 2.2755 12.2948 6.57657 11.5525C4.11594 11.9772 1.34974 11.2755 0.590737 8.52442C0.372343 7.73303 0 2.85883 0 2.20027C0 -1.0976 2.85054 -0.0612041 4.60973 1.27826H4.60986Z" fill="#ffffff"/></svg>
+        <a class="dc-link-item" href="https://bsky.app/profile/uloli853.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky (English posts)">
+          <svg class="dc-link-svg" viewBox="0 0 22 19" aria-hidden="true"><path d="M4.60986 1.27826C7.04805 3.1346 9.67059 6.89848 10.6335 8.9184C11.5964 6.89863 14.2188 3.13456 16.6571 1.27826C18.4163 -0.0612041 21.2668 -1.0976 21.2668 2.20027C21.2668 2.8589 20.8944 7.73311 20.6761 8.52442C19.9169 11.2755 17.1508 11.9772 14.6902 11.5525C18.9912 12.2949 20.0854 14.7539 17.7224 17.2129C13.2348 21.8831 11.2724 16.0412 10.7693 14.5443C10.6772 14.2699 10.634 14.1415 10.6334 14.2506C10.6328 14.1415 10.5896 14.2699 10.4974 14.5443C9.9946 16.0412 8.03224 21.8832 3.54435 17.2129C1.1814 14.7539 2.2755 12.2948 6.57657 11.5525C4.11594 11.9772 1.34974 11.2755 0.590737 8.52442C0.372343 7.73303 0 2.85883 0 2.20027C0 -1.0976 2.85054 -0.0612041 4.60973 1.27826H4.60986Z" fill="#ffffff"/></svg>
           <small>EN</small>
         </a>
-        <a class="social-item" href="https://uloli8753.itch.io/dreamcatcher" target="_blank" rel="noopener noreferrer" aria-label="itch.io">
+        <a class="dc-link-item" href="https://uloli8753.itch.io/dreamcatcher" target="_blank" rel="noopener noreferrer" aria-label="itch.io">
           <img src={`${base}/images/itch-io.svg`} alt="" />
           <small>EN</small>
         </a>
@@ -1134,7 +1134,7 @@ const storyEn = [
     line-height: 1.8;
   }
 
-  .social-icons {
+  .dc-link-row {
     position: relative;
     z-index: 2;
     display: flex;
@@ -1144,7 +1144,7 @@ const storyEn = [
     min-height: 64px;
   }
 
-  .social-item {
+  .dc-link-item {
     position: relative;
     z-index: 2;
     text-decoration: none;
@@ -1157,14 +1157,14 @@ const storyEn = [
     letter-spacing: .12em;
   }
 
-  .social-item img, .social-svg {
+  .dc-link-item img, .dc-link-svg {
     display: block;
     width: 42px;
     height: 42px;
     object-fit: contain;
   }
 
-  .social-item small {
+  .dc-link-item small {
     margin-top: -3px;
     color: #b99ab6;
     font: 9px Georgia, serif;
@@ -1690,11 +1690,11 @@ const storyEn = [
       gap: 18px;
     }
 
-    .social-icons {
+    .dc-link-row {
       gap: 42px;
     }
 
-    .social-item img, .social-svg {
+    .dc-link-item img, .dc-link-svg {
       width: 38px;
       height: 38px;
     }
