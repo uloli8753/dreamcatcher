@@ -132,6 +132,7 @@ const storyEn = [
         <a href="#story">STORY</a>
         <a href="#character">CHARACTER</a>
         <a href="#gallery">GALLERY</a>
+        <a href="#sound">SOUND</a>
         <a href="#download">DOWNLOAD</a>
         <a href="#spec">SPEC</a>
         <a href="#news">NEWS</a>
@@ -239,6 +240,15 @@ const storyEn = [
             {item.adult && <span class="adult-cover" aria-hidden="true"><span class="adult-mark">R18</span></span>}
           </button>
         ))}
+      </div>
+    </section>
+
+    <section id="sound" class="content-section sound-section">
+      <h2 class="section-heading">SOUND</h2>
+      <div class="sound-credit">
+        <p class="sound-label">{ja ? "BGM楽曲提供" : "Music by"}</p>
+        <p class="sound-name">Yongwoo Kim</p>
+        <p class="sound-copy">{ja ? "作曲家「Yongwoo Kim」による精巧かつ美しいBGMで、この不気味で奇妙な世界を表現します。" : "Composer Yongwoo Kim's intricate and beautiful music brings this eerie, uncanny world to life."}</p>
       </div>
     </section>
 
@@ -1031,6 +1041,43 @@ const storyEn = [
 
   .spec-list dd {
     margin: 0;
+  }
+
+
+  .sound-section {
+    text-align: center;
+  }
+
+  .sound-credit {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 38px 28px;
+    border-top: 1px solid rgba(177, 93, 164, 0.35);
+    border-bottom: 1px solid rgba(177, 93, 164, 0.35);
+    color: #e5dce6;
+    font-family: "Noto Serif JP", "Yu Mincho", Georgia, serif;
+  }
+
+  .sound-label {
+    margin: 0 0 12px;
+    color: #c99abd;
+    font-size: 12px;
+    letter-spacing: .18em;
+  }
+
+  .sound-name {
+    margin: 0 0 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: .08em;
+  }
+
+  .sound-copy {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: .06em;
   }
 
   .download-section {
