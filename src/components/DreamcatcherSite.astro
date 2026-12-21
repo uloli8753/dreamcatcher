@@ -1135,13 +1135,19 @@ const storyEn = [
   }
 
   .social-icons {
+    position: relative;
+    z-index: 2;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     gap: 55px;
+    min-height: 64px;
   }
 
   .social-item {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
