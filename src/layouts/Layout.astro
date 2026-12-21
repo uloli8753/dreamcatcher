@@ -2,6 +2,12 @@
 const { lang = "ja" } = Astro.props;
 const pageTitle = "Dreamcatcher | Official Website";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const ja = lang === "ja";
+const description = ja
+  ? "女性向け恋愛ADV「Dreamcatcher」公式サイト。2027年発売予定。"
+  : "The official website for Dreamcatcher, a psychological otome visual novel. Coming in 2027.";
+const ogImage = `https://uloli8753.github.io${base}/images/Background/hero_banner.jpg`;
+const ogUrl = `https://uloli8753.github.io${base}/${lang}/`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -9,7 +15,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#08060a" />
-    <meta name="description" content="Dreamcatcher Official Website" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dreamcatcher" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={ja ? "ja_JP" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="icon" href={`${base}/favicon.ico`} />
     <title>{pageTitle}</title>
