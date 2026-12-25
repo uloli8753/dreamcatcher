@@ -573,9 +573,12 @@ const storyEn = [
   .hero {
     position: relative;
     width: 100%;
-    height: min(56.25vw, 88vh);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: 88vh;
+    margin: 0 auto;
     background-image: var(--hero);
-    background-size: 100% 100%;
+    background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
     border-bottom: 1px solid rgba(184, 86, 157, 0.3);
