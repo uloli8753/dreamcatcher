@@ -241,7 +241,7 @@ const storyEn = [
           >
             <img src={`${base}/images/Gallery/${item.variants[0]}`} alt="" loading="lazy" />
             {item.adult && <span class="adult-cover" aria-hidden="true"><span class="adult-mark">{item.mark ?? "R18"}</span></span>}
-            {item.variants.length > 1 && <span class="thumb-diff">{ja ? "◆差分あり" : "◆ Variants"}</span>}
+            {item.variants.length > 1 && <span class="thumb-diff">{ja ? "差分あり" : "Variants"}</span>}
           </button>
         ))}
       </div>
