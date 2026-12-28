@@ -214,6 +214,7 @@ const storyEn = [
               {ja && <p class="character-romaji">{character.enName}</p>}
               <p class="character-title">{ja ? character.titleJa : character.titleEn}</p>
               <p class:list={["character-intro", ja ? "intro-ja" : "intro-en"]}>{(ja ? character.introJa : character.introEn).split("\n").map((line, i, arr) => (<>{line}{i < arr.length - 1 && <br class="intro-break" />}</>))}</p>
+              {character.id === "itome" && <p class="character-dlc">{ja ? "※糸女ルートのみ、R-18追加コンテンツ（DLC）の配信を予定しています。" : "Note: R-18 DLC is planned for the ITOME route only."}</p>}
             </div>
           </article>
         ))}
@@ -917,6 +918,16 @@ const storyEn = [
     line-height: 2;
     letter-spacing: .025em;
     white-space: normal;
+  }
+
+  .character-dlc {
+    max-width: 560px;
+    margin: 14px auto 0;
+    color: #c7b7c8;
+    font-family: "Noto Serif JP", "Yu Mincho", Georgia, serif;
+    font-size: clamp(11px, .85vw, 13px);
+    line-height: 1.8;
+    letter-spacing: .04em;
   }
 
   .character-arrow {
